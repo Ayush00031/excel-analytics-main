@@ -21,8 +21,12 @@ app.use(json());
 app.use("/api", authRoutes);
 app.use("/api/files", filesRoutes);
 app.use("/api/charts", chartsRoutes);
-
 app.use("/api/admin", adminRoutes);
+
+// ===== Add root route HERE =====
+app.get("/", (req, res) => {
+  res.send("Backend is running!");
+});
 
 // MongoDB Connection
 connect(process.env.MONGO_URI)
